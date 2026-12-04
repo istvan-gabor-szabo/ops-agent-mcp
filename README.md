@@ -2,7 +2,7 @@
 
 An [MCP](https://modelcontextprotocol.io) server that lets an AI agent (any MCP client) help with on-call. It can investigate Kubernetes and Prometheus on its own. It can only **change** something after a human approves that exact change, outside the agent's reach.
 
-This is the pattern I run in production for a team on-call assistant: let the model read everything it needs, keep every write behind a person.
+It is a standalone version of the pattern I use in production for a team on-call assistant: let the model read everything it needs, keep every write behind a person. The code here is not that system.
 
 ## Tools the agent gets
 
