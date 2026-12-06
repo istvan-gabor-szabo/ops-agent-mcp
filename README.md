@@ -66,7 +66,14 @@ MCP client config (`mcp.json` or your client's equivalent):
 }
 ```
 
-[k8s-platform-lab](https://github.com/istvan-gabor-szabo/k8s-platform-lab) gives you a cluster with Prometheus and the [s3-slo-probe](https://github.com/istvan-gabor-szabo/s3-slo-probe) SLO alerts to try it on: break the S3 gateway, then ask the agent why the error budget is burning.
+[k8s-platform-lab](https://github.com/istvan-gabor-szabo/k8s-platform-lab) gives you a cluster with Prometheus and the [s3-slo-probe](https://github.com/istvan-gabor-szabo/s3-slo-probe) SLO alerts to try it on: break the S3 gateway, then ask the agent why the error budget is burning. The lab writes its own kubeconfig and does not expose Prometheus on the host, so after `make up`, from the lab checkout:
+
+```bash
+export KUBECONFIG=$(terraform -chdir=platform output -raw kubeconfig)
+kubectl -n monitoring port-forward svc/kube-prometheus-stack-prometheus 9090 &
+```
+
+For an MCP client, put that kubeconfig path in `KUBECONFIG` in the `env` block. The namespaces above are the lab's defaults.
 
 ## Tests
 
